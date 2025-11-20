@@ -34,10 +34,7 @@ ENV/
 *~
 .DS_Store
 
-# Environment Variables
-.env
-.env.local
-.env.*.local
+
 
 # Database
 *.db
@@ -48,22 +45,8 @@ ENV/
 logs/
 *.log
 
-# ML Models & Data
-data/raw/*
-data/processed/*
-data/models/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/models/.gitkeep
-*.pt
-*.pth
-*.bin
-*.ckpt
-*.safetensors
 
-# Jupyter Notebooks
-.ipynb_checkpoints/
-*.ipynb
+
 
 # Testing
 .pytest_cache/

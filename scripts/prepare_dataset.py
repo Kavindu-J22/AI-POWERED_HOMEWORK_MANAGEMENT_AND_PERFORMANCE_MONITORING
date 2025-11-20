@@ -25,22 +25,23 @@ class DatasetPreparator:
     
     def _create_directories(self):
         """Create necessary directory structure"""
+        subjects = ["mathematics", "science", "english", "history", "health_science"]
+
         directories = [
-            self.raw_path / "lessons" / "mathematics",
-            self.raw_path / "lessons" / "science",
-            self.raw_path / "lessons" / "english",
-            self.raw_path / "questions" / "mathematics",
-            self.raw_path / "questions" / "science",
-            self.raw_path / "questions" / "english",
             self.raw_path / "responses",
             self.processed_path / "train",
             self.processed_path / "validation",
             self.processed_path / "test",
         ]
-        
+
+        # Add subject-specific directories
+        for subject in subjects:
+            directories.append(self.raw_path / "lessons" / subject)
+            directories.append(self.raw_path / "questions" / subject)
+
         for directory in directories:
             directory.mkdir(parents=True, exist_ok=True)
-        
+
         print(f"✓ Created directory structure at {self.base_path}")
     
     def generate_sample_lessons(self, subject: str, count: int = 100):
@@ -67,6 +68,18 @@ class DatasetPreparator:
                 "keywords": ["analysis", "interpretation", "structure", "theme", "character"],
                 "content_template": "This lesson focuses on {topic}. Students will analyze {concepts} "
                                   "and develop skills in {skill}. Key literary elements include..."
+            },
+            "history": {
+                "topics": ["Ancient Civilizations", "World Wars", "American History", "Renaissance", "Industrial Revolution"],
+                "keywords": ["timeline", "cause", "effect", "significance", "primary source", "context"],
+                "content_template": "This lesson examines {topic}. We will explore {concepts} and "
+                                  "understand the historical significance of {skill}. Key events and figures include..."
+            },
+            "health_science": {
+                "topics": ["Nutrition", "Anatomy", "Disease Prevention", "Mental Health", "Exercise Physiology"],
+                "keywords": ["wellness", "diagnosis", "treatment", "prevention", "health", "body system"],
+                "content_template": "This lesson covers {topic}. Students will learn about {concepts} and "
+                                  "understand how to apply {skill} for better health outcomes. Important considerations include..."
             }
         }
         
@@ -126,6 +139,16 @@ class DatasetPreparator:
                     "What is the main theme of {text}?",
                     "Which literary device is used in {example}?",
                     "What does the word '{word}' mean in this context?"
+                ],
+                "history": [
+                    "In what year did {event} occur?",
+                    "Who was the leader during {period}?",
+                    "What was the main cause of {war}?"
+                ],
+                "health_science": [
+                    "Which vitamin is essential for {function}?",
+                    "What is the primary function of the {organ}?",
+                    "Which of the following is a symptom of {condition}?"
                 ]
             },
             "short_answer": {
@@ -143,6 +166,16 @@ class DatasetPreparator:
                     "Explain the use of metaphor in poetry.",
                     "Describe the structure of a persuasive essay.",
                     "What is the difference between simile and metaphor?"
+                ],
+                "history": [
+                    "Explain the significance of the Renaissance.",
+                    "Describe the causes of World War I.",
+                    "What were the effects of the Industrial Revolution?"
+                ],
+                "health_science": [
+                    "Explain the importance of cardiovascular exercise.",
+                    "Describe the digestive process.",
+                    "What are the key components of a balanced diet?"
                 ]
             }
         }
@@ -317,8 +350,8 @@ def main():
 
     preparator = DatasetPreparator()
 
-    # Generate sample data for 3 subjects
-    subjects = ["mathematics", "science", "english"]
+    # Generate sample data for all subjects
+    subjects = ["mathematics", "science", "english", "history", "health_science"]
 
     for subject in subjects:
         print(f"\n--- Processing {subject.upper()} ---")
